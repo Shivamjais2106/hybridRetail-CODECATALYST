@@ -1,0 +1,230 @@
+/* ========== RESET ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    sans-serif;
+}
+
+/* ========== BODY BACKGROUND (LOGIN + SIGNUP) ========== */
+body.login-page {
+  height: 100vh;
+  background: url("https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format")
+    center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* ========== NAVBAR (GLASS) ========== */
+.navbar {
+  width: 100%;
+  padding: 18px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+}
+
+.glass-nav {
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.logo {
+  color: #fff;
+  font-weight: 800;
+  font-size: 24px;
+}
+
+.logo span {
+  color: #00e08f;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.nav-links a {
+  color: #f5f5f5;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.nav-links a:hover {
+  color: #00e08f;
+}
+
+.nav-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-login,
+.btn-signup {
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.btn-login {
+  color: #fff;
+  border: 1px solid #fff;
+}
+
+.btn-signup {
+  background: #00e08f;
+  color: #000;
+  border: none;
+}
+
+/* ========== GLASS AUTH CARD ========== */
+.login-container {
+  width: min(400px, 90%);
+  margin-top: 60px; /* space below navbar */
+}
+
+.glass-box {
+  background: rgba(255, 255, 255, 0.09);
+  border-radius: 18px;
+  padding: 34px 28px;
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: #fff;
+  text-align: left;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+.glass-box h2 {
+  text-align: center;
+  margin-bottom: 6px;
+  font-size: 22px;
+}
+
+.login-subtext {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 18px;
+}
+
+/* ========== INPUTS ========== */
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 10px 11px;
+  margin-top: 6px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+  font-size: 13px;
+}
+
+/* password with show/hide */
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 55px;
+}
+
+.show-btn {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  color: #00e08f;
+}
+
+/* ========== OPTIONS ROW ========== */
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  margin-bottom: 16px;
+  gap: 6px;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.options input[type="checkbox"] {
+  width: 14px;
+  height: 14px;
+}
+
+.forgot-link {
+  color: #00e08f;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+/* ========== BUTTONS / TEXT ========== */
+.primary-btn {
+  background: #00e08f;
+  padding: 11px 22px;
+  color: #000;
+  border-radius: 12px;
+  text-decoration: none;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.primary-btn.full-btn {
+  width: 100%;
+  margin: 4px 0 10px;
+}
+
+.signup-text {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+.signup-text a {
+  color: #00e08f;
+  text-decoration: none;
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 720px) {
+  .nav-links {
+    display: none;
+  }
+  .navbar {
+    padding-inline: 5%;
+  }
+  .login-container {
+    margin-top: 80px;
+  }
+}

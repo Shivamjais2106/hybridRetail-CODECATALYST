@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./CSS/contact.css"
+  </head>
+  <body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">Hybrid<span>Retail</span></div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="retailers.html">For Shop Owners</a>
+        <a href="customers.html">For Customers</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+
+      <div class="nav-btns">
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="signup.html" class="btn-signup">Sign Up</a>
+      </div>
+    </header>
+      
+</head>
+<body>
+    <div class="contact-container">
+        
+        <div class="contact-form-section">
+            <h2>Get In Touch With Us 👋</h2>
+            <p>Send us a message to discuss the future of Hybrid Retail solutions.</p>
+            
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Your Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email Address:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="subject">Subject:</label>
+                    <input type="text" id="subject" name="subject" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Your Message:</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                
+                <button type="submit" id="submitBtn">Send Message</button>
+                <p id="formMessage" class="hidden"></p>
+            </form>
+        </div>
+
+        <div class="contact-info-section">
+            <h3>Our Contact Information</h3>
+            
+            <div class="info-block">
+                <i class="fas fa-map-marker-alt"></i>
+                <p><strong>Address:</strong> 123, Hybrid Retail Hub, New Delhi, India - 110001</p>
+            </div>
+            
+            <div class="info-block">
+                <i class="fas fa-phone"></i>
+                <p><strong>Phone:</strong> +91 98765 43210</p>
+            </div>
+            
+            <div class="info-block">
+                <i class="fas fa-envelope"></i>
+                <p><strong>Email:</strong> info@hybridretailproject.com</p>
+            </div>
+
+            <h4>Connect With Us</h4>
+            <div class="social-links">
+                <a href="#" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-twitter"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer>
+      <div class="footer-content container">
+        <!-- Brand + Tagline -->
+        <div class="footer-column">
+          <h3>HybridRetail</h3>
+          <p>
+            “Helping local shops go online with smart inventory, orders, and
+            customers in one place.”
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="retailers.html">For Shop Owners</a></li>
+            <li><a href="customers.html">For Customers</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Support / Resources -->
+        <div class="footer-column">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#">Help Center & FAQs</a></li>
+            <li><a href="#">Onboarding Guide for Shops</a></li>
+            <li><a href="#">Customer App Guide</a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt"></i> Bhopal, Madhya Pradesh,
+              India
+            </li>
+            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope"></i> support@hybridretail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>
+          &copy; 2025 HybridRetail &middot; Making local shops digital-ready.
+        </p>
+      </div>
+    </footer>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent default form submission
+            
+            const formMessage = document.getElementById('formMessage');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // 1. Show Loading State
+            submitBtn.textContent = 'Sending...';
+            submitBtn.disabled = true;
+            formMessage.classList.add('hidden');
+
+            // 2. Simulate Network Request (Replace this with your actual Back-end API call)
+            setTimeout(() => {
+                
+                // --- Successful Submission Simulation ---
+                
+                // Display Success Message
+                formMessage.textContent = '✅ Your message has been sent successfully! We will contact you shortly.';
+                formMessage.classList.remove('hidden');
+                formMessage.classList.remove('error');
+                formMessage.classList.add('success');
+
+                // Reset the form
+                document.getElementById('contactForm').reset();
+                
+                // Restore Button State
+                submitBtn.textContent = 'Send Message';
+                submitBtn.disabled = false;
+                
+            }, 2500); // 2.5 second delay
+        });
+    </script>
+  </body>
+</html>

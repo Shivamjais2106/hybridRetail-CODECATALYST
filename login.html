@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>HybridRetail – Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="./CSS/auth.css">
+</head>
+
+<body class="login-page">
+
+<!-- Navbar -->
+<header class="navbar glass-nav">
+    <div class="logo">Hybrid<span>Retail</span></div>
+
+    <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="retailers.html">For Shop Owners</a>
+        <a href="customers.html">For Customers</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+    </nav>
+
+    <div class="nav-btns">
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="signup.html" class="btn-signup">Sign Up</a>
+    </div>
+</header>
+
+<!-- Login Box -->
+<div class="login-container glass-box">
+
+    <h2>Welcome Back</h2>
+    <p class="login-subtext">Login to your HybridRetail account</p>
+
+    <div class="input-group">
+        <label>Email Address*</label>
+        <input type="email" placeholder="Enter your email">
+    </div>
+
+    <div class="input-group">
+        <label>Password*</label>
+        <div class="password-wrap">
+            <input type="password" id="password" placeholder="Enter your password">
+            <span class="show-btn" onclick="togglePass()">Show</span>
+        </div>
+    </div>
+
+    <div class="options">
+        <label><input type="checkbox"> Remember me</label>
+        <a class="forgot-link" href="#">Forgot password?</a>
+    </div>
+
+    <button class="primary-btn full-btn">Login</button>
+
+    <p class="signup-text">
+        Don’t have an account? <a href="signup.html">Sign Up</a>
+    </p>
+
+</div>
+
+<script>
+function togglePass() {
+    let pass = document.getElementById("password");
+    pass.type = pass.type === "password" ? "text" : "password";
+}
+</script>
+
+</body>
+</html>

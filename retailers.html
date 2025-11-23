@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Shop Owners - Hybrid Retail</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* Variables */
+        :root {
+            --primary-color: #009688; /* Teal */
+            --secondary-color: #004d40; /* Dark Teal */
+            --accent-color: #ffc107; /* Yellow/Gold for highlight */
+            --text-dark: #333;
+            --text-light: #f4f4f4;
+            --bg-light: #ffffff;
+            --bg-dark: #f8f8f8;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Base Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+
+/* --------------------------------------------------
+   NAVBAR
+-------------------------------------------------- */
+
+.navbar {
+  width: 100%;
+  padding: 18px 8%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 12, 20, 0.35);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  z-index: 50;
+  animation: fadeDown 0.8s ease-out;
+}
+
+@keyframes fadeDown {
+  from {
+    transform: translateY(-25px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links a {
+  margin-left: 22px;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  transition: 0.25s;
+  position: relative;
+}
+
+.nav-links a:hover {
+  color: var(--text-light);
+}
+
+.btn-login,
+.btn-signup {
+  padding: 10px 18px;
+  border-radius: 8px;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.btn-login {
+  border: 1px solid #ffffff;
+  color: #fff;
+  transition: 0.25s;
+}
+
+.btn-login:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.btn-signup {
+  background: var(--accent);
+  color: #000;
+  transition: 0.25s;
+}
+
+.btn-signup:hover {
+  background: #00c87c;
+}
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h2 {
+            font-size: 2.5em;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Utility */
+        .text-center {
+            text-align: center;
+        }
+
+        /* ------------------ Navbar Styling (Placeholder) ------------------ */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 40px;
+            background-color: var(--secondary-color);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            margin: 0 15px;
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* ------------------ Hero Section ------------------ */
+        .hero-retailers {
+            background-color: var(--primary-color);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+            margin-bottom: 40px;
+        }
+
+        .hero-retailers h1 {
+            font-size: 3.2em;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .hero-retailers p {
+            font-size: 1.2em;
+            max-width: 800px;
+            margin: 0 auto 30px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 1.1em;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+
+        .btn-cta:hover {
+            background-color: #ffb300;
+        }
+
+        /* ------------------ Features Section (Why Us) ------------------ */
+        .features-section {
+            padding: 40px 0;
+            text-align: center;
+        }
+        
+        .features-section .sub-heading {
+            color: var(--primary-color);
+            font-size: 1.1em;
+            margin-bottom: 5px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-dark);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            text-align: left;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .feature-card i {
+            font-size: 2.5em;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            color: var(--secondary-color);
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        /* ------------------ Testimonial/Quote Section ------------------ */
+        .quote-section {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .quote-section blockquote {
+            font-size: 1.5em;
+            font-style: italic;
+            max-width: 900px;
+            margin: 0 auto 20px;
+            line-height: 1.4;
+        }
+
+        .quote-section cite {
+            display: block;
+            font-size: 1.1em;
+            font-weight: 500;
+            color: var(--accent-color);
+        }
+
+        /* ------------------ Process Section (How It Works) ------------------ */
+        .process-section {
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .process-steps {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            position: relative; /* For the connector line */
+        }
+        
+        .process-steps .step:not(:last-child)::after {
+            /* Connector line between steps (CSS only approach) */
+            content: '';
+            position: absolute;
+            top: 35px; 
+            right: -20%; /* Adjusted for responsive layout */
+            width: 40%;
+            height: 3px;
+            background-color: #ddd;
+            z-index: 1;
+        }
+
+        .step {
+            width: 30%;
+            min-width: 250px;
+            padding: 20px;
+            position: relative;
+        }
+        
+        .step:last-child::after {
+            content: none;
+        }
+
+        .step-icon {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.8em;
+            margin: 0 auto 15px;
+            border: 5px solid var(--bg-light);
+            z-index: 2;
+            position: relative;
+        }
+
+        .step h4 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        /* ------------------ FAQ/Accordion Section ------------------ */
+        .faq-section {
+            background-color: var(--bg-dark);
+            padding: 60px 0;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .faq-question {
+            font-size: 1.1em;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--secondary-color);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-in-out, padding 0.4s;
+        }
+        
+        .faq-answer p {
+            padding-top: 10px;
+            color: #555;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 150px; /* Max height large enough for content */
+        }
+
+        .faq-item .fas.fa-chevron-down {
+            transition: transform 0.3s;
+        }
+
+        .faq-item.open .fas.fa-chevron-down {
+            transform: rotate(180deg);
+        }
+
+        
+/* --------------------------------------------------
+   FOOTER
+-------------------------------------------------- */
+/* --------------------------------------------------
+   FOOTER (PREMIUM NAVY GRADIENT)
+-------------------------------------------------- */
+
+footer {
+  background: linear-gradient(to bottom, #0d1220, #05060a);
+  color: #d1d5db;
+  padding: 50px 8% 20px;
+  margin-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+/* Soft Glow Behind Footer */
+footer::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 224, 143, 0.18), transparent 70%);
+  filter: blur(40px);
+  opacity: 0.7;
+}
+
+/* Grid Layout */
+.footer-content {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 28px;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.footer-column h3 {
+  font-size: 18px;
+  margin-bottom: 12px;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.footer-column p {
+  font-size: 15px;
+  color: #bfc6d1;
+  line-height: 1.5;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  text-decoration: none;
+  color: #d1d5db;
+  font-size: 15px;
+  transition: 0.2s ease;
+}
+
+.footer-column ul li a:hover {
+  color: var(--accent);
+  padding-left: 4px;
+}
+
+/* Social Icons */
+.social-links {
+  margin-top: 14px;
+}
+
+.social-links a {
+  color: #d1d5db;
+  margin-right: 14px;
+  font-size: 18px;
+  transition: 0.22s ease;
+}
+
+.social-links a:hover {
+  color: var(--accent);
+  transform: translateY(-4px);
+}
+
+/* Copyright Bar */
+.copyright {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #a4acb9;
+  z-index: 2;
+  position: relative;
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .footer-content {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-content {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* --------------------------------------------------
+   RESPONSIVE
+-------------------------------------------------- */
+
+@media (max-width: 930px) {
+  .features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-content h1 {
+    font-size: 42px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .features-grid {
+    grid-template-columns: 1fr;
+  }
+}
+        /* Media Queries */
+        @media (max-width: 992px) {
+            .process-steps {
+                flex-direction: column;
+                align-items: center;
+            }
+            .step {
+                width: 80%;
+                margin-bottom: 30px;
+            }
+            .process-steps .step:not(:last-child)::after {
+                /* Vertical line on smaller screens */
+                top: 70px;
+                left: 50%;
+                width: 3px;
+                height: 50px; /* Length of the connecting line */
+                transform: translateX(-50%);
+                right: auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero-retailers h1 {
+                font-size: 2.5em;
+            }
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+      <div class="logo">Hybrid<span>Retail</span></div>
+
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="features.html">Features</a>
+        <a href="retailers.html">For Shop Owners</a>
+        <a href="customers.html">For Customers</a>
+        <a href="pricing.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+        <a href="admin.html">Admin</a>
+      </nav>
+
+      <div class="nav-btns">
+        <a href="login.html" class="btn-login">Login</a>
+        <a href="signup.html" class="btn-signup">Sign Up</a>
+      </div>
+    </header>
+    
+    <main>
+        <section class="hero-retailers">
+            <div class="container">
+                <h1>Grow Your Business with Hybrid<span>Retail</span>.</h1>
+                <p>Seamlessly integrate online visibility with your local presence. We provide the tools you need to succeed in the modern retail landscape.</p>
+                <a href="#" class="btn-cta">Start Your Free Trial Today!</a>
+            </div>
+        </section>
+
+        <section class="features-section">
+            <div class="container">
+                <p class="sub-heading">THE HYBRID ADVANTAGE</p>
+                <h2>Why Local Shops Choose Us</h2>
+                <div class="features-grid">
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-qrcode"></i>
+                        <h3>Instant Online Store</h3>
+                        <p>Get a functional digital storefront in minutes, without any coding knowledge. List products and accept local orders right away.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-chart-line"></i>
+                        <h3>Inventory & Analytics</h3>
+                        <p>Track your inventory in real-time across both physical and digital sales channels. Get smart insights to optimize stock and sales.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fas fa-map-marked-alt"></i>
+                        <h3>Hyperlocal Discovery</h3>
+                        <p>We connect you directly with customers in your neighborhood who are searching for products you sell, driving foot traffic and delivery orders.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-wallet"></i>
+                        <h3>Flexible Payments</h3>
+                        <p>Accept payments seamlessly—cash on delivery, UPI, and card payments—all managed through one integrated system.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-comment-dots"></i>
+                        <h3>Customer Chat Support</h3>
+                        <p>Engage directly with your customers through our built-in chat feature for quicker service and personalized recommendations.</p>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <i class="fas fa-box-open"></i>
+                        <h3>Integrated Logistics</h3>
+                        <p>Optional integration with local delivery partners helps you fulfil orders quickly, expanding your delivery radius effortlessly.</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <section class="quote-section">
+            <div class="container">
+                <blockquote>
+                    “HybridRetail changed how I manage my small grocery store. Now, I handle walk-in customers and online orders from my neighbourhood simultaneously. My business grew by 30% in the first three months!”
+                </blockquote>
+                <cite>— Rohan K., Owner of City Grocers, Mumbai</cite>
+            </div>
+        </section>
+
+        <section class="process-section">
+            <div class="container">
+                <h2>Easy Steps to Get Started</h2>
+                <div class="process-steps">
+                    
+                    <div class="step">
+                        <div class="step-icon"><i class="fas fa-user-plus"></i></div>
+                        <h4>Sign Up & Setup</h4>
+                        <p>Create your shop owner account and fill out your business details. It only takes a few minutes.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-icon"><i class="fas fa-camera"></i></div>
+                        <h4>List Products</h4>
+                        <p>Easily upload your product inventory using our mobile app—scan barcodes or take quick photos.</p>
+                    </div>
+
+                    <div class="step">
+                        <div class="step-icon"><i class="fas fa-rocket"></i></div>
+                        <h4>Start Selling Hybrid</h4>
+                        <p>Go live! Receive digital orders, manage inventory, and serve your expanded customer base efficiently.</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <section class="faq-section">
+            <div class="container">
+                <h2 class="text-center">Questions? We Have Answers.</h2>
+                <div class="faq-list">
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Is HybridRetail suitable for small home-based businesses? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>Absolutely. Our Free and Starter plans are specifically designed for small and home-based retailers to help them get online and grow without a heavy investment.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            Do I need my own delivery staff? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>No, you don't. While you can use your own staff, our platform offers integrated options to utilize third-party local delivery partners for order fulfillment in your area.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            How fast can I get my products listed? <i class="fas fa-chevron-down"></i>
+                        </div>
+                        <div class="faq-answer">
+                            <p>If you have your product data ready, you can list your first 50 products and be ready to accept orders within an hour using our streamlined upload process.</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    
+    <!-- Footer Section -->
+    <footer>
+      <div class="footer-content container">
+        <!-- Brand + Tagline -->
+        <div class="footer-column">
+          <h3>HybridRetail</h3>
+          <p>
+            “Helping local shops go online with smart inventory, orders, and
+            customers in one place.”
+          </p>
+          <div class="social-links">
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+            <a href="#"><i class="fab fa-twitter"></i></a>
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div class="footer-column">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="features.html">Features</a></li>
+            <li><a href="retailers.html">For Shop Owners</a></li>
+            <li><a href="customers.html">For Customers</a></li>
+            <li><a href="pricing.html">Pricing</a></li>
+            <li><a href="how-it-works.html">How It Works</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Support / Resources -->
+        <div class="footer-column">
+          <h3>Support</h3>
+          <ul>
+            <li><a href="#">Help Center & FAQs</a></li>
+            <li><a href="#">Onboarding Guide for Shops</a></li>
+            <li><a href="#">Customer App Guide</a></li>
+            <li><a href="#">Success Stories</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <!-- Contact -->
+        <div class="footer-column">
+          <h3>Contact Us</h3>
+          <ul>
+            <li>
+              <i class="fas fa-map-marker-alt"></i> Bhopal, Madhya Pradesh,
+              India
+            </li>
+            <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+            <li><i class="fas fa-envelope"></i> support@hybridretail.com</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="copyright">
+        <p>
+          &copy; 2025 HybridRetail &middot; Making local shops digital-ready.
+        </p>
+      </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Functionality for the FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                question.addEventListener('click', () => {
+                    // Check if the clicked item is already open
+                    const isOpen = item.classList.contains('open');
+
+                    // Close all open items
+                    faqItems.forEach(i => {
+                        i.classList.remove('open');
+                        i.querySelector('.faq-answer').style.maxHeight = null;
+                    });
+
+                    // If it was not open, open it now
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        const answer = item.querySelector('.faq-answer');
+                        // Set maxHeight to scrollHeight to smoothly reveal content
+                        answer.style.maxHeight = answer.scrollHeight + "px";
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
